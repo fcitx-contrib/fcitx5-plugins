@@ -128,14 +128,13 @@ jobs:
         run: |
           curl --retry 3 -fsSLO --output-dir cache https://github.com/fcitx/fcitx5-online/releases/download/${{ env.ONLINE_TAG || 'latest' }}/fcitx5-online.zip
           curl --retry 3 -fsSLO --output-dir tests/rime https://github.com/rime/librime-predict/releases/download/data-1.0/predict.db
-          unzip cache/fcitx5-online.zip
+          cmake -E tar xf cache/fcitx5-online.zip
           npm i -g pnpm
           pnpm i
-          npx playwright install
-          npx playwright install-deps
+          node node_modules/@playwright/test/cli.js install --with-deps
 
       - name: Test
-        run: pnpm run test --test-list-invert tests/${{ matrix.os }}.list
+        run: node node_modules/@playwright/test/cli.js test --test-list-invert tests/${{ matrix.os }}.list
 
   release:
     needs: test

@@ -8,7 +8,7 @@ export default defineConfig({
   },
   fullyParallel: true,
   webServer: {
-    command: 'npx serve -l 9000 -S fcitx5-online',
+    command: 'node node_modules/serve/build/main.js -l 9000 -S fcitx5-online',
     port: 9000,
     reuseExistingServer: true,
   },

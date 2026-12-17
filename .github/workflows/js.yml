@@ -131,11 +131,10 @@ jobs:
           cmake -E tar xf cache/fcitx5-online.zip
           npm i -g pnpm
           pnpm i
-          npx playwright install
-          npx playwright install-deps
+          node node_modules/@playwright/test/cli.js install --with-deps
 
       - name: Test
-        run: pnpm run test --test-list-invert tests/${{ matrix.os }}.list
+        run: node node_modules/@playwright/test/cli.js test --test-list-invert tests/${{ matrix.os }}.list
 
   release:
     needs: test
